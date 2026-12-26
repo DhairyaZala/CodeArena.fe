@@ -1,4 +1,4 @@
-name: Deploy CodeArena to GitHub Pages
+﻿name: Deploy CodeArena to GitHub Pages
 
 on:
   push:
@@ -36,6 +36,13 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: Verify production output
+        run: |
+          echo "===== DIST INDEX.HTML ====="
+          cat dist/index.html
+          echo "===== DIST FILES ====="
+          find dist -maxdepth 2 -type f
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
@@ -47,3 +54,4 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+
